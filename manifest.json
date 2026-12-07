@@ -1,0 +1,11 @@
+{
+  "name": "نظامي مطاعم",
+  "short_name": "نظامي مطاعم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#0f5d5a",
+  "icons": []
+}
