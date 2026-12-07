@@ -29,8 +29,8 @@
              '<button class="btn" data-act="modal-close">إلغاء</button>' });
     App._pay = { order:o, method:'cash', due:due };
     var paint = function(){
-      var amt = App.p(App.egp(Number((document.getElementById('pay-amt')||{}).value||0)));
-      var tender = App.p(App.egp(Number((document.getElementById('pay-tender')||{}).value||0)));
+      var amt = App.p(Number((document.getElementById('pay-amt')||{}).value||0));
+      var tender = App.p(Number((document.getElementById('pay-tender')||{}).value||0));
       var change = tender - amt;
       var rest = Math.max(0, o.total - paid - amt);
       document.getElementById('tender-wrap').style.display = (App._pay.method==='cash') ? '' : 'none';
@@ -63,8 +63,8 @@
     'pay-confirm': function(el, id){
       var o = (App.state.orders||[]).filter(function(x){ return x.id===id; })[0];
       if (!o || !App._pay) return;
-      var amt = App.p(App.egp(Number((document.getElementById('pay-amt')||{}).value||0)));
-      var tender = App.p(App.egp(Number((document.getElementById('pay-tender')||{}).value||0)));
+      var amt = App.p(Number((document.getElementById('pay-amt')||{}).value||0));
+      var tender = App.p(Number((document.getElementById('pay-tender')||{}).value||0));
       if (amt <= 0) { App.toast('اكتب مبلغ صحيح', 'bad'); return; }
       if (App._pay.method === 'cash' && tender < amt) { App.toast('المستلم أقل من المدفوع', 'bad'); return; }
       o.payments = o.payments || [];
